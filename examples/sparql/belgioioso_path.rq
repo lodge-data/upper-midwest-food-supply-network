@@ -1,0 +1,28 @@
+PREFIX lodge: <https://github.com/lodge-data/upper-midwest-food-supply-network#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Verified path:
+# 2017 incident -> OSHA inspection -> facility <- licensed operator.
+SELECT ?incident ?inspection ?facility ?operator
+WHERE {
+  GRAPH lodge:graph-nodes {
+    ?incident rdfs:label
+      "Employee operating cheese cutter amputates two fingers - 01/04/2017" .
+    ?operator rdfs:label "BELGIOIOSO CHEESE INC" .
+  }
+  GRAPH lodge:graph-edge-metadata {
+    ?incidentEdge
+      rdf:subject ?incident ;
+      rdf:predicate lodge:relationship-documented_by_inspection ;
+      rdf:object ?inspection .
+    ?inspectionEdge
+      rdf:subject ?inspection ;
+      rdf:predicate lodge:relationship-inspected ;
+      rdf:object ?facility .
+    ?operatorEdge
+      rdf:subject ?operator ;
+      rdf:predicate lodge:relationship-licensed_operator_of ;
+      rdf:object ?facility .
+  }
+}

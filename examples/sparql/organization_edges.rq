@@ -1,0 +1,27 @@
+PREFIX lodge: <https://github.com/lodge-data/upper-midwest-food-supply-network#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+# BELGIOIOSO CHEESE INC, using its release-local node IRI.
+SELECT ?edge ?direction ?predicate ?other
+WHERE {
+  {
+    GRAPH lodge:graph-edge-metadata {
+      ?edge
+        rdf:subject lodge:node-n000001661 ;
+        rdf:predicate ?predicate ;
+        rdf:object ?other .
+    }
+    BIND("outgoing" AS ?direction)
+  }
+  UNION
+  {
+    GRAPH lodge:graph-edge-metadata {
+      ?edge
+        rdf:subject ?other ;
+        rdf:predicate ?predicate ;
+        rdf:object lodge:node-n000001661 .
+    }
+    BIND("incoming" AS ?direction)
+  }
+}
+LIMIT 250

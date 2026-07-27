@@ -1,0 +1,63 @@
+{
+  "title": "Upper Midwest Food Supply Network",
+  "version": "2026.07.26",
+  "released": "2026-07-26",
+  "publisher": "Lodge Data",
+  "homepage": "https://github.com/lodge-data/upper-midwest-food-supply-network",
+  "interactive_explorer": "https://lodgeplatform.com/embed/exemb_6ea24564bc317d3b45c31b8803fce86229be8ad30246ac21",
+  "license": {
+    "name": "Open Data Commons Attribution License 1.0",
+    "id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/"
+  },
+  "graph": {
+    "model": "directed typed multigraph",
+    "nodes": 343318,
+    "edges": 332318,
+    "node_types": 38,
+    "relationship_types": 20,
+    "rdf_quads": 5748406
+  },
+  "source_materialization": {
+    "source_tables": 51,
+    "input_rows": 298190,
+    "mapped_entity_assertions": 438074,
+    "mapped_relationship_assertions": 178112,
+    "source_backed_canonical_nodes": 314210,
+    "curated_canonical_nodes": 29108
+  },
+  "files": [
+    {
+      "path": "data/nodes.csv.gz",
+      "format": "csv",
+      "compression": "gzip",
+      "rows": 343318
+    },
+    {
+      "path": "data/edges.csv.gz",
+      "format": "csv",
+      "compression": "gzip",
+      "rows": 332318
+    },
+    {
+      "path": "data/rdf/network.nq.gz",
+      "format": "n-quads",
+      "compression": "gzip",
+      "statements": 5748406
+    },
+    {
+      "path": "data/rdf/vocabulary.ttl",
+      "format": "turtle"
+    },
+    {
+      "path": "data/source_resolution.csv",
+      "format": "csv",
+      "rows": 11
+    },
+    {
+      "path": "data/edge_provenance.csv",
+      "format": "csv",
+      "rows": 3
+    }
+  ]
+}
