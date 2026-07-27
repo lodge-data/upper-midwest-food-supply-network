@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it using the metadata below."
+title: "Upper Midwest Food Supply Network"
+type: dataset
+authors:
+  - name: "Lodge Data"
+version: "2026.07.26"
+date-released: 2026-07-26
+url: "https://github.com/lodge-data/upper-midwest-food-supply-network"
+repository-code: "https://github.com/lodge-data/upper-midwest-food-supply-network"
+license: "ODC-By-1.0"
+abstract: >-
+  A public typed network of food facilities, operators, products, inspections,
+  enforcement actions, recalls, contracts, weather events, and their
+  relationships, with an emphasis on Wisconsin and the Upper Midwest.
+keywords:
+  - supply-chain
+  - food-systems
+  - knowledge-graph
+  - network-analysis
+  - entity-resolution
+  - open-data
