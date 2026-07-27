@@ -1,0 +1,35 @@
+{
+  "title": "Upper Midwest Food Supply Network",
+  "version": "2026.07.26",
+  "released": "2026-07-26",
+  "publisher": "Lodge Data",
+  "homepage": "https://github.com/lodge-data/upper-midwest-food-supply-network",
+  "interactive_explorer": "https://lodgeplatform.com/embed/exemb_6ea24564bc317d3b45c31b8803fce86229be8ad30246ac21",
+  "license": {
+    "name": "Open Data Commons Attribution License 1.0",
+    "id": "ODC-By-1.0",
+    "url": "https://opendatacommons.org/licenses/by/1-0/"
+  },
+  "graph": {
+    "model": "directed typed multigraph",
+    "nodes": 343318,
+    "edges": 332318,
+    "node_types": 38,
+    "relationship_types": 20
+  },
+  "files": [
+    {
+      "path": "data/nodes.csv.gz",
+      "format": "csv",
+      "compression": "gzip",
+      "rows": 343318
+    },
+    {
+      "path": "data/edges.csv.gz",
+      "format": "csv",
+      "compression": "gzip",
+      "rows": 332318
+    }
+  ]
+}
+

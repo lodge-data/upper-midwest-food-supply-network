@@ -1,0 +1,51 @@
+name: Data correction
+description: Report a specific, evidence-backed node or relationship issue.
+title: "[Data correction]: "
+labels:
+  - data-correction
+body:
+  - type: input
+    id: record_id
+    attributes:
+      label: Node or edge ID
+      description: Provide the released node_id or edge_id.
+      placeholder: n000000001 or e000000001
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue type
+      options:
+        - Duplicate entities
+        - Entities incorrectly merged
+        - Incorrect entity type
+        - Incorrect relationship
+        - Missing relationship
+        - Stale source record
+        - Other data defect
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+      description: Explain what is wrong and what the graph should say instead.
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Public authoritative source
+      description: Link to evidence supporting the correction.
+      placeholder: https://...
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public-data confirmation
+      options:
+        - label: I have not included private records, credentials, or personal contact details.
+          required: true
+
