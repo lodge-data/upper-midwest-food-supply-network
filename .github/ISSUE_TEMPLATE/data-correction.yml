@@ -48,4 +48,3 @@ body:
       options:
         - label: I have not included private records, credentials, or personal contact details.
           required: true
-

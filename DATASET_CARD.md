@@ -90,4 +90,3 @@ semantically correct.
 Corrections should identify the released node or edge, explain the issue, and
 cite a public authoritative source. Accepted corrections will be reflected in
 a subsequent dated release rather than silently rewriting this snapshot.
-

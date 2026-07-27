@@ -9,7 +9,6 @@ import gzip
 from collections import defaultdict, deque
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 NODES_PATH = ROOT / "data" / "nodes.csv.gz"
 EDGES_PATH = ROOT / "data" / "edges.csv.gz"
@@ -125,10 +124,13 @@ def main() -> None:
 
     print(f"{start}: {labels[start]}")
     for source, relationship, edge_id, forward, target in path:
-        arrow = f"-[{relationship} / {edge_id}]->" if forward else f"<-[{relationship} / {edge_id}]-"
+        arrow = (
+            f"-[{relationship} / {edge_id}]->"
+            if forward
+            else f"<-[{relationship} / {edge_id}]-"
+        )
         print(f"  {arrow} {target}: {labels[target]}")
 
 
 if __name__ == "__main__":
     main()
-
