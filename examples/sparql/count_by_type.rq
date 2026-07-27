@@ -1,0 +1,11 @@
+PREFIX lodge: <https://github.com/lodge-data/upper-midwest-food-supply-network#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?type (COUNT(?node) AS ?count)
+WHERE {
+  GRAPH lodge:graph-nodes {
+    ?node rdf:type ?type .
+  }
+}
+GROUP BY ?type
+ORDER BY DESC(?count)

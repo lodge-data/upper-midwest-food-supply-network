@@ -15,7 +15,7 @@ contingency research, and entity-resolution research.
 | Edges | 332,318 |
 | Node types | 38 |
 | Relationship types | 20 |
-| Format | UTF-8 CSV compressed with gzip |
+| Formats | UTF-8 CSV.gz, RDF 1.1 N-Quads.gz, Turtle |
 | Graph model | Directed typed multigraph |
 | Geographic emphasis | Wisconsin and the Upper Midwest |
 | License | ODC-By 1.0 for the database compilation |
@@ -52,6 +52,15 @@ The graph includes both source-derived and resolution-derived assertions.
 Parallel edges are retained. Layout coordinates and graph metrics were computed
 from the released projection.
 
+The latest materializations processed 298,190 rows from 51 source tables. They
+produced 438,074 entity assertions and 178,112 relationship assertions before
+cross-source resolution. See [the resolution report](RESOLUTION.md) for
+source-family counts, edge provenance, definitions, and caveats.
+
+The RDF representation uses named graphs to preserve all parallel relationship
+assertions and contains 5,748,406 quads. Its vocabulary is released separately
+in Turtle.
+
 ## Validation performed
 
 The 2026.07.26 release passed these checks:
@@ -66,6 +75,8 @@ The 2026.07.26 release passed these checks:
 - Email-like strings in exported labels were redacted.
 - Spreadsheet formula-leading labels were neutralized.
 - Both compressed CSV files pass gzip integrity checks.
+- All 5,748,406 N-Quads statements were parsed and loaded by Oxigraph.
+- The Turtle vocabulary was parsed by an RDF standards implementation.
 
 The validation establishes structural and release-safety properties. It does
 not establish that every entity-resolution or relationship decision is

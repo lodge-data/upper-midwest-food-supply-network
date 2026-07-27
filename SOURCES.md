@@ -29,3 +29,9 @@ current record in the relevant authoritative system:
 - Wisconsin DATCP public records: https://datcp.wi.gov/Pages/About_Us/PublicRecords.aspx
 
 Individual state records may originate from other agency systems.
+
+The current source tables and materialization counts are summarized in
+[`data/source_resolution.csv`](data/source_resolution.csv). The
+[resolution report](RESOLUTION.md) explains how 298,190 rows became 438,074
+entity assertions, how those assertions were resolved into canonical nodes, and
+why source rows cannot be interpreted as a one-to-one node count.

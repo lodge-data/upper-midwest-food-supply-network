@@ -15,7 +15,16 @@
     "nodes": 343318,
     "edges": 332318,
     "node_types": 38,
-    "relationship_types": 20
+    "relationship_types": 20,
+    "rdf_quads": 5748406
+  },
+  "source_materialization": {
+    "source_tables": 51,
+    "input_rows": 298190,
+    "mapped_entity_assertions": 438074,
+    "mapped_relationship_assertions": 178112,
+    "source_backed_canonical_nodes": 314210,
+    "curated_canonical_nodes": 29108
   },
   "files": [
     {
@@ -29,6 +38,26 @@
       "format": "csv",
       "compression": "gzip",
       "rows": 332318
+    },
+    {
+      "path": "data/rdf/network.nq.gz",
+      "format": "n-quads",
+      "compression": "gzip",
+      "statements": 5748406
+    },
+    {
+      "path": "data/rdf/vocabulary.ttl",
+      "format": "turtle"
+    },
+    {
+      "path": "data/source_resolution.csv",
+      "format": "csv",
+      "rows": 11
+    },
+    {
+      "path": "data/edge_provenance.csv",
+      "format": "csv",
+      "rows": 3
     }
   ]
 }

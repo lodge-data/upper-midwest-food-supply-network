@@ -48,14 +48,18 @@ against the underlying authoritative records.
 | --- | --- | ---: |
 | [`data/nodes.csv.gz`](data/nodes.csv.gz) | Nodes, types, graph metrics, layout coordinates | 343,318 |
 | [`data/edges.csv.gz`](data/edges.csv.gz) | Directed typed relationships | 332,318 |
+| [`data/rdf/network.nq.gz`](data/rdf/network.nq.gz) | Full RDF 1.1 dataset with edge identity preserved | 5,748,406 quads |
+| [`data/rdf/vocabulary.ttl`](data/rdf/vocabulary.ttl) | Classes, predicates, and metric properties | 68 terms |
 | [`data/entity_types.csv`](data/entity_types.csv) | Counts by node type | 38 |
 | [`data/relationship_types.csv`](data/relationship_types.csv) | Counts by relationship type | 20 |
+| [`data/source_resolution.csv`](data/source_resolution.csv) | Resolution counts by source family | 11 |
+| [`data/edge_provenance.csv`](data/edge_provenance.csv) | Released edges by construction path | 3 |
 
 SHA-256 hashes are recorded in [`CHECKSUMS.sha256`](CHECKSUMS.sha256).
 
-The compressed release is about 12 MB and uses dataset-local IDs. It contains
-no Lodge tenant IDs, project IDs, source locators, internal UUIDs, credentials,
-or application code.
+The CSV files are about 12 MB compressed; the complete RDF dataset is about
+37 MB compressed. Both use dataset-local IDs. They contain no Lodge tenant IDs,
+project IDs, source locators, internal UUIDs, credentials, or application code.
 
 ## Quick start
 
@@ -100,6 +104,41 @@ For serious analysis, load both files with a CSV-aware reader such as pandas,
 Polars, DuckDB, or the included standard-library example. The labels contain
 valid commas and occasional line breaks, so line-oriented parsing is not safe.
 
+RDF users can load the N-Quads release with Apache Jena, Oxigraph, RDFLib, or
+another RDF 1.1 dataset implementation. Named graphs preserve parallel edge
+assertions that a flat triple graph would collapse. See the
+[RDF guide](RDF.md).
+
+## How the records resolved
+
+The release began with **298,190 rows from 51 source tables**. Their latest
+materializations produced **438,074 entity assertions** and **178,112
+relationship assertions**. Resolution produced **314,210 source-backed
+canonical nodes**, which combine with **29,108 curated graph nodes** to form the
+343,318-node release.
+
+That is deliberately not presented as a single “resolution rate”: one source
+row can produce several entities and relationships, while many rows and sources
+can converge on one canonical entity.
+
+| Source family | Input rows | Entity assertions | Canonical nodes |
+| --- | ---: | ---: | ---: |
+| FDA | 133,994 | 258,994 | 157,346 |
+| GLEIF | 45,475 | 45,475 | 41,050 |
+| Food facility registry | 32,744 | 32,744 | 32,560 |
+| OSHA | 26,817 | 33,545 | 30,088 |
+| NOAA / NWS | 19,544 | 19,544 | 19,541 |
+| EPA | 16,028 | 18,292 | 9,974 |
+| USDA | 9,979 | 13,969 | 10,869 |
+| FEMA | 6,634 | 6,634 | 6,492 |
+| Wisconsin DATCP | 3,503 | 3,503 | 2,808 |
+| USAspending | 1,902 | 3,804 | 2,024 |
+| State WARN notices | 1,570 | 1,570 | 1,458 |
+
+The [resolution report](RESOLUTION.md) defines every column, explains the FDA
+mapping failures without mislabeling them as discarded rows, breaks down edge
+provenance, and describes why cross-source resolution is difficult.
+
 ## Read this before using it
 
 This is a **research preview**, not a certified operational dependency map.
@@ -117,8 +156,8 @@ can be incomplete or wrong.
 - Absence of a relationship is not evidence that the relationship does not
   exist.
 
-See the [dataset card](DATASET_CARD.md), [schema](SCHEMA.md), and
-[source notes](SOURCES.md) for details.
+See the [dataset card](DATASET_CARD.md), [schema](SCHEMA.md),
+[source notes](SOURCES.md), and [resolution report](RESOLUTION.md) for details.
 
 ## Report a correction
 

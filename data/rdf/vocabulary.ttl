@@ -1,0 +1,226 @@
+@base <https://github.com/lodge-data/upper-midwest-food-supply-network> .
+@prefix lodge: <https://github.com/lodge-data/upper-midwest-food-supply-network#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+lodge:ontology a owl:Ontology ;
+    dcterms:title "Upper Midwest Food Supply Network vocabulary" ;
+    dcterms:issued "2026-07-26"^^xsd:date ;
+    rdfs:isDefinedBy <https://github.com/lodge-data/upper-midwest-food-supply-network> .
+
+lodge:class-enforcement_action a rdfs:Class ;
+    rdfs:label "Enforcement Action" .
+
+lodge:class-food_facility a rdfs:Class ;
+    rdfs:label "Food Facility" .
+
+lodge:class-organization a rdfs:Class ;
+    rdfs:label "Organization" .
+
+lodge:class-legal_entity a rdfs:Class ;
+    rdfs:label "Legal Entity" .
+
+lodge:class-inspection a rdfs:Class ;
+    rdfs:label "Inspection" .
+
+lodge:class-license_holder a rdfs:Class ;
+    rdfs:label "License Holder" .
+
+lodge:class-weather_event a rdfs:Class ;
+    rdfs:label "Weather Event" .
+
+lodge:class-external_event a rdfs:Class ;
+    rdfs:label "External Event" .
+
+lodge:class-food_product a rdfs:Class ;
+    rdfs:label "Food Product" .
+
+lodge:class-recall a rdfs:Class ;
+    rdfs:label "Recall" .
+
+lodge:class-contract a rdfs:Class ;
+    rdfs:label "Contract" .
+
+lodge:class-facility a rdfs:Class ;
+    rdfs:label "Facility" .
+
+lodge:class-food_processing_facility a rdfs:Class ;
+    rdfs:label "Food Processing Facility" .
+
+lodge:class-labor_disruption a rdfs:Class ;
+    rdfs:label "Labor Disruption" .
+
+lodge:class-license a rdfs:Class ;
+    rdfs:label "License" .
+
+lodge:class-geographic_area a rdfs:Class ;
+    rdfs:label "Geographic Area" .
+
+lodge:class-quality_incident a rdfs:Class ;
+    rdfs:label "Quality Incident" .
+
+lodge:class-warehouse a rdfs:Class ;
+    rdfs:label "Warehouse" .
+
+lodge:class-meat_processing_establishment a rdfs:Class ;
+    rdfs:label "Meat Processing Establishment" .
+
+lodge:class-brand a rdfs:Class ;
+    rdfs:label "Brand" .
+
+lodge:class-dairy_plant a rdfs:Class ;
+    rdfs:label "Dairy Plant" .
+
+lodge:class-laboratory a rdfs:Class ;
+    rdfs:label "Laboratory" .
+
+lodge:class-capability a rdfs:Class ;
+    rdfs:label "Capability" .
+
+lodge:class-certification a rdfs:Class ;
+    rdfs:label "Certification" .
+
+lodge:class-certification_body a rdfs:Class ;
+    rdfs:label "Certification Body" .
+
+lodge:class-ingredient a rdfs:Class ;
+    rdfs:label "Ingredient" .
+
+lodge:class-product a rdfs:Class ;
+    rdfs:label "Product" .
+
+lodge:class-service a rdfs:Class ;
+    rdfs:label "Service" .
+
+lodge:class-farm a rdfs:Class ;
+    rdfs:label "Farm" .
+
+lodge:class-person a rdfs:Class ;
+    rdfs:label "Person" .
+
+lodge:class-corporation a rdfs:Class ;
+    rdfs:label "Corporation" .
+
+lodge:class-distribution_center a rdfs:Class ;
+    rdfs:label "Distribution Center" .
+
+lodge:class-beverage_plant a rdfs:Class ;
+    rdfs:label "Beverage Plant" .
+
+lodge:class-cold_storage_facility a rdfs:Class ;
+    rdfs:label "Cold Storage Facility" .
+
+lodge:class-cooperative a rdfs:Class ;
+    rdfs:label "Cooperative" .
+
+lodge:class-ingredient_plant a rdfs:Class ;
+    rdfs:label "Ingredient Plant" .
+
+lodge:class-material a rdfs:Class ;
+    rdfs:label "Material" .
+
+lodge:class-packaging_product a rdfs:Class ;
+    rdfs:label "Packaging Product" .
+
+lodge:relationship-applies_to a rdf:Property ;
+    rdfs:label "Applies To" .
+
+lodge:relationship-located_in a rdf:Property ;
+    rdfs:label "Located In" .
+
+lodge:relationship-licensed_operator_of a rdf:Property ;
+    rdfs:label "Licensed Operator Of" .
+
+lodge:relationship-specialization_of a rdf:Property ;
+    rdfs:label "Specialization Of" .
+
+lodge:relationship-inspected a rdf:Property ;
+    rdfs:label "Inspected" .
+
+lodge:relationship-occurred_in a rdf:Property ;
+    rdfs:label "Occurred In" .
+
+lodge:relationship-certification_administered_by a rdf:Property ;
+    rdfs:label "Certification Administered By" .
+
+lodge:relationship-declared_for a rdf:Property ;
+    rdfs:label "Declared For" .
+
+lodge:relationship-initiated_by a rdf:Property ;
+    rdfs:label "Initiated By" .
+
+lodge:relationship-concerns a rdf:Property ;
+    rdfs:label "Concerns" .
+
+lodge:relationship-owns_organization a rdf:Property ;
+    rdfs:label "Owns Organization" .
+
+lodge:relationship-involves_organization a rdf:Property ;
+    rdfs:label "Involves Organization" .
+
+lodge:relationship-operates a rdf:Property ;
+    rdfs:label "Operates" .
+
+lodge:relationship-awarded a rdf:Property ;
+    rdfs:label "Awarded" .
+
+lodge:relationship-offers a rdf:Property ;
+    rdfs:label "Offers" .
+
+lodge:relationship-uses_brand a rdf:Property ;
+    rdfs:label "Uses Brand" .
+
+lodge:relationship-covered_by a rdf:Property ;
+    rdfs:label "Covered By" .
+
+lodge:relationship-documented_by_inspection a rdf:Property ;
+    rdfs:label "Documented By Inspection" .
+
+lodge:relationship-certified_by a rdf:Property ;
+    rdfs:label "Certified By" .
+
+lodge:relationship-employed_by a rdf:Property ;
+    rdfs:label "Employed By" .
+
+lodge:property-mention_count a rdf:Property ;
+    rdfs:label "Mention count" ;
+    rdfs:range xsd:integer .
+
+lodge:property-degree a rdf:Property ;
+    rdfs:label "Degree" ;
+    rdfs:range xsd:integer .
+
+lodge:property-pagerank a rdf:Property ;
+    rdfs:label "PageRank" ;
+    rdfs:range xsd:double .
+
+lodge:property-betweenness a rdf:Property ;
+    rdfs:label "Betweenness centrality" ;
+    rdfs:range xsd:double .
+
+lodge:property-community a rdf:Property ;
+    rdfs:label "Community" ;
+    rdfs:range xsd:integer .
+
+lodge:property-x a rdf:Property ;
+    rdfs:label "Layout x-coordinate" ;
+    rdfs:range xsd:double .
+
+lodge:property-y a rdf:Property ;
+    rdfs:label "Layout y-coordinate" ;
+    rdfs:range xsd:double .
+
+lodge:property-source_community a rdf:Property ;
+    rdfs:label "Source community" ;
+    rdfs:range xsd:integer .
+
+lodge:property-target_community a rdf:Property ;
+    rdfs:label "Target community" ;
+    rdfs:range xsd:integer .
+
+lodge:property-intra_community a rdf:Property ;
+    rdfs:label "Intra-community relationship" ;
+    rdfs:range xsd:boolean .

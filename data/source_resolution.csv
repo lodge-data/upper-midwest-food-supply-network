@@ -1,0 +1,12 @@
+source_family,source_tables,input_rows,mapped_entity_assertions,mapped_relationship_assertions,canonical_nodes_in_release,failed_mapping_attempts
+FDA,13,133994,258994,143178,157346,76560
+GLEIF,3,45475,45475,4424,41050,0
+Food facility registry,1,32744,32744,0,32560,0
+OSHA,5,26817,33545,22288,30088,0
+NOAA / NWS,4,19544,19544,0,19541,0
+EPA,4,16028,18292,3748,9974,0
+USDA,4,9979,13969,2572,10869,0
+FEMA,5,6634,6634,0,6492,0
+Wisconsin DATCP,5,3503,3503,0,2808,0
+USAspending,1,1902,3804,1902,2024,0
+State WARN notices,6,1570,1570,0,1458,0

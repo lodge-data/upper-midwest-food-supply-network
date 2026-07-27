@@ -36,3 +36,35 @@ aggregate parallel edges and retain their count.
 
 IDs are stable only within this dated release. Use labels and authoritative
 source identifiers—not row position—to reconcile entities across releases.
+
+## RDF representation
+
+[`data/rdf/network.nq.gz`](data/rdf/network.nq.gz) contains the same graph as an
+RDF 1.1 dataset. Node facts use the `#graph-nodes` named graph. Each relationship
+triple uses a named graph derived from its `edge_id`, and its statement metadata
+uses `#graph-edge-metadata`.
+
+The RDF vocabulary and datatypes are defined in
+[`data/rdf/vocabulary.ttl`](data/rdf/vocabulary.ttl). See [RDF.md](RDF.md) for
+the IRI scheme, loading commands, SPARQL examples, and multigraph semantics.
+
+## Resolution summaries
+
+[`data/source_resolution.csv`](data/source_resolution.csv) contains:
+
+| Column | Description |
+| --- | --- |
+| `source_family` | Public source family |
+| `source_tables` | Current ingested tables assigned to that family |
+| `input_rows` | Current rows across those tables |
+| `mapped_entity_assertions` | Entities emitted by the latest mappings before resolution |
+| `mapped_relationship_assertions` | Relationships emitted by the latest mappings |
+| `canonical_nodes_in_release` | Released nodes assigned to the surviving source representative |
+| `failed_mapping_attempts` | Mapping attempts rejected for missing or invalid required identity values |
+
+Failed mapping attempts are not necessarily discarded source rows because one
+row can participate in multiple mappings.
+
+[`data/edge_provenance.csv`](data/edge_provenance.csv) counts final edges from
+tabular mappings, curated graph assertions, and adjudicated specialization
+resolution.
